@@ -7,100 +7,106 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: věcný provozní nástroj pro dílnu a kancelář – rychlé zápisy na mobilu, čisté výpisy.
-   IDEA: tankovací deník u výdejního stojanu – stroj, litry, stav počítadla, podpis.
-   PICTURE: samotný zápis tankování a dlaždice strojů; v hlavičce velký součet litrů za měsíc.
-   COLOUR and TYPE: petrolejová zelenomodrá jako dominantní pás, výstražná žlutá jako akcent tlačítek; Barlow Condensed + Barlow.
-   LAYOUT: pás s firmou a součtem, záložky, pod nimi jeden sloupec obsahu do 1100 px. */
+/* VOICE: věcný provozní nástroj pro dílnu a kancelář – rychlé zápisy, čisté výpisy.
+   IDEA: tankovací kniha u stojanu – řádek na stroj, litry, stav počítadla, součet.
+   PICTURE: tabulka strojů nahoře je samotný nástroj; pod ní křivka průměrné spotřeby.
+   COLOUR and TYPE: petrolejová zelenomodrá jako pás, výstražná žlutá pro akce; Barlow Condensed + Barlow.
+   LAYOUT: pás s firmou a součtem, přepínač období, tabulka, graf, záznamy; na mobilu řádky jako karty. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0c1517);--ink:light-dark(#10181a,#e8f0f0);--mut:light-dark(#566769,#93a6a8);
 --line:light-dark(#dbe4e4,#223238);--card:light-dark(#f2f6f6,#132125);--band:light-dark(#0a5a5d,#082629);
---teal:light-dark(#0b6b6b,#4fbdb6);--yel:#ffcf26;--onyel:#1b1500;--red:light-dark(#b8301c,#ff8068);--ok:light-dark(#0b6b3a,#5fd39a)}
+--teal:light-dark(#0b6b6b,#4fbdb6);--yel:#ffcf26;--onyel:#1b1500;--red:light-dark(#b8301c,#ff8068)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 .top{background:var(--band);color:#fff;padding:18px 0 0}
 .brand{display:flex;align-items:center;gap:10px;font:700 22px "Barlow Condensed",sans-serif}
 .brand svg{width:30px;height:30px;flex:none}
-.firm{opacity:.8;font-size:15px;margin-left:auto;text-align:right}
-.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 28px;padding:18px 0 20px}
+.firm{opacity:.8;font-size:15px;margin-left:auto;text-align:right;font-family:Barlow,sans-serif;font-weight:500}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 28px;padding:16px 0 18px}
 .hero .big{font-size:clamp(44px,9vw,72px);color:var(--yel);white-space:nowrap}
 .hero p{margin:0;opacity:.85}
 .tabs{display:flex;gap:4px;overflow-x:auto}
 .tabs button{flex:none;background:none;border:0;color:#fff;opacity:.75;font:600 16px Barlow,sans-serif;padding:12px 16px;min-height:46px;border-radius:10px 10px 0 0;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
-main{padding:22px 0 60px}
+main{padding:20px 0 60px}
 section[hidden]{display:none}
-h2{font-size:30px;margin:6px 0 14px}h3{font-size:22px;margin:22px 0 10px}
+h2{font-size:28px;margin:0}h3{font-size:22px;margin:28px 0 10px}
 .status{font-size:14px;color:var(--mut);margin:0 0 12px}.status:empty{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
-.mc{text-align:left;background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px;cursor:pointer;color:var(--ink);font:inherit;min-height:96px}
-.mc b{display:block;font:700 21px "Barlow Condensed",sans-serif}
-.mc small{color:var(--mut);display:block;font-size:14px}
-.mc[aria-pressed=true]{border-color:var(--teal);background:light-dark(#e3f1f0,#173236)}
-.empty{border:2px dashed var(--line);border-radius:14px;padding:20px;color:var(--mut)}
-.panel{background:var(--card);border-radius:16px;padding:clamp(16px,3vw,26px);margin-top:16px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
-label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
-input,select,textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
-input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
-.liters{font:700 34px "Barlow Condensed",sans-serif;padding:6px 12px}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:6px}
-.seg button{border:0;background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.bar .grp{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label,.lbl{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:0;background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;padding:8px 14px;min-height:42px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--teal);color:#fff}
-.hint{font-size:14px;color:var(--mut);margin-top:4px}
-.err{color:var(--red);font-size:14px;margin-top:4px;min-height:0}
-.pad{background:#fff;border:1.5px solid var(--line);border-radius:10px;height:150px;position:relative;touch-action:none}
-.pad canvas{position:absolute;inset:0;width:100%;height:100%}
-.pad span{position:absolute;left:14px;bottom:10px;color:#9aa;font-size:14px;pointer-events:none}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--ink);font-weight:500;margin:14px 0}
-.chk input{width:24px;height:24px;min-height:0;flex:none;margin-top:1px;accent-color:var(--teal)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 20px;min-height:48px;font:700 17px Barlow,sans-serif;cursor:pointer;background:var(--yel);color:var(--onyel)}
+.seg.sm button{padding:6px 10px;min-height:44px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font:700 16px Barlow,sans-serif;cursor:pointer;background:var(--yel);color:var(--onyel);white-space:nowrap}
 .btn.sec{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
-.btn.sm{min-height:40px;padding:8px 14px;font-size:15px}
 .btn.del{background:none;color:var(--red);border:1.5px solid currentColor}
 .btn:disabled{opacity:.45;cursor:default}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.list .l{font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap;margin-left:auto}
-.list small{color:var(--mut);display:block}
-.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
-.ctrl>div{flex:1 1 170px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:18px 0}
-.stat{background:var(--card);border-radius:14px;padding:14px}
-.stat .big{font-size:clamp(30px,5vw,40px);white-space:nowrap}
-.stat small{color:var(--mut)}
-.bars div{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:15px}
-.bars i{display:block;height:14px;border-radius:7px;background:var(--teal)}
-.bars em{font-style:normal;white-space:nowrap;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+/* machine table */
+.mt{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.mh,.mr{display:grid;grid-template-columns:28px minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px}
+.mh{background:var(--card);font-size:13px;font-weight:600;color:var(--mut)}
+.mr{border-top:1px solid var(--line)}
+.mr .no{font:700 20px "Barlow Condensed",sans-serif;color:var(--mut)}
+.cnt{display:flex;gap:6px}.cnt input{flex:1}
+.tot b{display:block;font:700 26px "Barlow Condensed",sans-serif;white-space:nowrap}
+.tot small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.acts{display:flex;gap:6px}
+.err{grid-column:2/-1;color:var(--red);font-size:14px;margin-top:-4px}.err:empty{display:none}
+.mr .ml{display:none}
+.more{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);background:var(--card)}
+/* chart */
+.chart{background:var(--card);border-radius:16px;padding:clamp(14px,3vw,24px);margin-top:26px}
+.fig{position:relative;height:300px;margin-top:10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:4px;border-radius:2px;display:inline-block}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--line);padding:8px 6px}
-td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:middle}
+td{border-bottom:1px solid var(--line);padding:9px 6px}
 tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
 .num{text-align:right;white-space:nowrap}
-td img{height:28px;background:#fff;border-radius:4px;display:block}
-.dl{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) 130px 150px auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.wrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.panel{background:var(--card);border-radius:16px;padding:16px;margin-top:12px}
+.hint{font-size:14px;color:var(--mut)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:9}
 .modal[hidden]{display:none}
-.box{background:var(--bg);border-radius:16px;padding:22px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.box{background:var(--bg);border-radius:16px;padding:22px;max-width:500px;width:100%;max-height:92vh;overflow:auto}
+.box h3{margin:0 0 6px}
 .box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0}.box dt{color:var(--mut)}.box dd{margin:0;font-weight:600}
 .box img{max-width:100%;background:#fff;border:1px solid var(--line);border-radius:8px}
+.box .err{margin:4px 0 0}
+.pad{background:#fff;border:1.5px solid var(--line);border-radius:10px;height:140px;position:relative;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad span{position:absolute;left:12px;bottom:8px;color:#9aa;font-size:14px;pointer-events:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);font-weight:500;margin:12px 0 0}
+.chk input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--teal)}
+.dlb{display:grid;gap:10px;margin-top:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:10;transition:opacity .3s;max-width:90vw}
 .toast[hidden]{display:block;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 #printhost{position:fixed;left:-30000px;top:0}
 .pp{width:1123px;height:794px;background:#fff;color:#111;padding:40px 46px;font:14px Barlow,sans-serif;display:flex;flex-direction:column}
 .pp h1{font-size:30px;color:#0a5a5d}.pp .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0a5a5d;padding-bottom:10px;margin-bottom:12px}
-.pp table{font-size:13px}.pp th{color:#444;border-color:#bbb}.pp td{border-color:#ddd;padding:5px 6px}.pp td img{height:24px}
+.pp table{font-size:13px}.pp th{color:#444;border-color:#bbb}.pp td{border-color:#ddd;padding:5px 6px}.pp td img{height:24px;display:block}
 .pp .pf{margin-top:auto;display:flex;justify-content:space-between;color:#555;font-size:12px;padding-top:10px}
-@media(max-width:600px){.srow{grid-template-columns:1fr 1fr}.srow input{grid-column:1/-1}.wrow input{grid-column:auto}
-table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media(max-width:860px){
+ .mh{display:none}
+ .mr{grid-template-columns:1fr 1fr;padding:14px}
+ .mr .no{display:none}
+ .mr .c-name,.mr .c-cnt,.err{grid-column:1/-1}
+ .mr .ml{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:3px}
+ .mr .c-tot{grid-column:1/2}.mr .acts{grid-column:2/3;justify-content:flex-end;flex-wrap:wrap}
+}
+@media(max-width:600px){.srow{grid-template-columns:1fr auto}.srow select{grid-column:1/2}table{font-size:14px}.hide-s{display:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top">
@@ -110,14 +116,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       Evidence PHM
       <span class="firm" id="firmName">Přehled tankování strojů</span>
     </div>
-    <div class="hero">
-      <div class="big" id="mTotal">0 l</div>
-      <p id="mLabel">natankováno tento měsíc</p>
-    </div>
+    <div class="hero"><div class="big" id="hTotal">0 l</div><p id="hLabel">natankováno</p></div>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-v="tankovat" aria-selected="true">Tankovat</button>
-      <button role="tab" data-v="vypisy" aria-selected="false">Výpisy</button>
-      <button role="tab" data-v="nastaveni" aria-selected="false">Firma, stroje a lidé</button>
+      <button role="tab" data-v="prehled" aria-selected="true">Přehled a tankování</button>
+      <button role="tab" data-v="nastaveni" aria-selected="false">Firma a lidé</button>
     </nav>
   </div>
 </header>
@@ -125,83 +127,45 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <main class="wrap">
   <p class="status" id="status">Načítám data…</p>
 
-  <section id="v-tankovat">
-    <h2>Který stroj se tankuje?</h2>
-    <div class="grid" id="mgrid"></div>
-
-    <form class="panel" id="f" hidden novalidate>
-      <h3 style="margin-top:0" id="fTitle">Tankování</h3>
-      <div class="row">
-        <div><label for="fDate">Datum</label><input type="date" id="fDate" required></div>
-        <div><label for="fTime">Čas</label><input type="time" id="fTime"></div>
-        <div><label for="fFuel">Pohonná hmota</label><select id="fFuel"></select></div>
+  <section id="v-prehled">
+    <div class="bar">
+      <div class="grp">
+        <div><span class="lbl">Období</span><div class="seg" id="modeSeg"><button type="button" data-m="d" aria-pressed="false">Denní</button><button type="button" data-m="m" aria-pressed="true">Měsíční</button><button type="button" data-m="y" aria-pressed="false">Roční</button></div></div>
+        <div style="width:170px"><label for="pVal" id="pLbl">Měsíc</label><input id="pVal"></div>
       </div>
-      <div class="row" style="margin-top:12px">
-        <div><label for="fLit">Natankováno (litrů)</label><input class="liters" id="fLit" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0"><div class="err" id="eLit"></div></div>
-        <div>
-          <div class="seg" id="unitSeg"><button type="button" data-u="mth" aria-pressed="true">Motohodiny</button><button type="button" data-u="km" aria-pressed="false">Kilometry</button></div>
-          <input id="fCnt" type="number" inputmode="decimal" step="0.1" min="0" aria-label="Stav počítadla" placeholder="Stav počítadla">
-          <div class="hint" id="cntHint"></div><div class="err" id="eCnt"></div>
-        </div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <div><label for="fWorker">Tankoval – zmocněný pracovník</label><select id="fWorker"></select>
-          <input id="fWorkerTxt" placeholder="Jméno a příjmení" style="margin-top:8px" hidden><div class="err" id="eWorker"></div></div>
-        <div><label for="fNote">Poznámka</label><input id="fNote" placeholder="např. kanystr, stanice, číslo dokladu"></div>
-      </div>
-      <div style="margin-top:14px">
-        <label>Podpis pracovníka</label>
-        <div class="pad"><canvas id="sig"></canvas><span id="sigPh">Podepište se prstem nebo myší</span></div>
-        <button type="button" class="btn sec sm" id="sigClr" style="margin-top:8px">Smazat podpis</button>
-        <div class="err" id="eSig"></div>
-      </div>
-      <label class="chk"><input type="checkbox" id="fOk"> Potvrzuji, že údaje o tankování jsou pravdivé a tankování jsem provedl(a) jako zmocněný pracovník.</label>
-      <div class="err" id="eOk"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="fSave" type="submit">Uložit tankování</button><button class="btn sec" type="button" id="fCancel">Zrušit</button></div>
-    </form>
-
-    <h3>Poslední tankování</h3>
-    <ul class="list" id="recent"></ul>
-  </section>
-
-  <section id="v-vypisy" hidden>
-    <h2>Výpis tankování</h2>
-    <div class="ctrl">
-      <div><label>Období</label><div class="seg" id="modeSeg" style="margin:0"><button type="button" data-m="d" aria-pressed="false">Den</button><button type="button" data-m="m" aria-pressed="true">Měsíc</button><button type="button" data-m="y" aria-pressed="false">Rok</button></div></div>
-      <div><label for="pVal">Vyberte</label><input id="pVal"></div>
-      <div><label for="pMach">Stroj</label><select id="pMach"></select></div>
+      <button class="btn sec" type="button" id="dlAll">Stáhnout výpis všech strojů</button>
     </div>
-    <div class="stats" id="stats"></div>
-    <div class="bars" id="bars"></div>
-    <div class="dl">
-      <button class="btn" id="dPdf" type="button">Stáhnout PDF</button>
-      <button class="btn sec" id="dXls" type="button">Stáhnout Excel</button>
-      <button class="btn sec" id="dCsv" type="button">CSV</button>
+
+    <div class="mt">
+      <div class="mh"><span>#</span><span>Název stroje</span><span>Datum tankování</span><span>Litrů</span><span>Stav – MTH / km</span><span id="totHead">Celkem tankováno</span><span></span></div>
+      <div id="rows"></div>
+      <div class="more"><button class="btn sec" type="button" id="addRow">+ Přidat další stroj</button><span class="hint" style="align-self:center">Název stroje se uloží, jakmile ho napíšete a kliknete jinam.</span></div>
     </div>
-    <p class="hint" id="dlNote"></p>
-    <table class="stack" id="tbl"><thead><tr><th>Datum</th><th>Stroj</th><th>Palivo</th><th class="num">Litrů</th><th class="num">Stav</th><th class="num">Spotřeba</th><th>Tankoval</th><th>Podpis</th></tr></thead><tbody></tbody></table>
+
+    <div class="chart">
+      <div class="bar" style="margin:0">
+        <div><h2>Průměrná spotřeba</h2><p class="note" id="chNote"></p></div>
+        <div class="seg sm" id="chUnit" hidden><button type="button" data-u="mth" aria-pressed="true">l / MTH</button><button type="button" data-u="km" aria-pressed="false">l / 100 km</button></div>
+      </div>
+      <div class="fig"><svg id="chart" role="img" aria-label="Graf průměrné spotřeby"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <h3 id="recHead">Záznamy za období</h3>
+    <table><thead><tr><th>Datum</th><th>Stroj</th><th class="num">Litrů</th><th class="num">Stav</th><th class="num hide-s">Spotřeba</th><th class="hide-s">Tankoval</th></tr></thead><tbody id="rec"></tbody></table>
   </section>
 
   <section id="v-nastaveni" hidden>
     <h2>Firma</h2>
-    <div class="row"><div><label for="sFirm">Název firmy</label><input id="sFirm" placeholder="např. Stavby Novák s.r.o."></div>
+    <div class="row" style="margin-top:12px"><div><label for="sFirm">Název firmy</label><input id="sFirm" placeholder="např. Stavby Novák s.r.o."></div>
     <div style="align-self:end"><button class="btn sec" id="sFirmSave" type="button">Uložit název</button></div></div>
-
     <h3>Stroje</h3>
+    <p class="hint" style="margin:0 0 6px">Názvy a MTH/km měníte přímo v tabulce. Tady nastavíte palivo nebo stroj smažete.</p>
     <div id="sMach"></div>
-    <div class="panel"><div class="srow" style="border:0;padding:0">
-      <input id="nmName" placeholder="Název stroje, např. Bagr JCB 3CX">
-      <select id="nmUnit"><option value="mth">Motohodiny</option><option value="km">Kilometry</option></select>
-      <select id="nmFuel"></select>
-      <button class="btn sm" id="nmAdd" type="button">Přidat stroj</button>
-    </div></div>
-
     <h3>Zmocnění pracovníci</h3>
     <div id="sWork"></div>
-    <div class="panel"><div class="srow wrow" style="border:0;padding:0">
-      <input id="nwName" placeholder="Jméno a příjmení">
-      <input id="nwRole" placeholder="Funkce, např. strojník">
-      <button class="btn sm" id="nwAdd" type="button">Přidat</button>
+    <div class="panel"><div class="srow" style="border:0;padding:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto">
+      <input id="nwName" placeholder="Jméno a příjmení"><input id="nwRole" placeholder="Funkce, např. strojník"><button class="btn" id="nwAdd" type="button">Přidat</button>
     </div></div>
   </section>
 </main>
@@ -215,245 +179,294 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:2});
-const n1=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:1,minimumFractionDigits:0});
+const n1=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:1});
+const n2=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:2,minimumFractionDigits:1});
 const FUELS=['Nafta','Benzín Natural 95','AdBlue','LPG','Jiné'];
 const MON=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
-const MONL=['lednu','únoru','březnu','dubnu','květnu','červnu','červenci','srpnu','září','říjnu','listopadu','prosinci'];
+const MSH=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
+const COL=['#0b8a87','#e8590c','#3b5bdb','#c2255c','#5c940d','#7048e8','#d9480f','#1098ad'];
 const pad=x=>String(x).padStart(2,'0');
 const now=new Date();
 const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-const thisMonth=today.slice(0,7);
 const fd=s=>{if(!s)return'';const[y,m,d]=s.split('-');return `${+d}. ${+m}. ${y}`};
-const UL={mth:'mth',km:'km'};
+const UL=u=>u==='km'?'km':'MTH';
+const num=v=>parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));
 
 let db=null,U=null,DL=null,uid=null,canWrite=true;
-let firm='',machines=[],workers=[],monthRows=[],recent=[],repRows=[];
-let selM=null,unit='mth',repUnsub=null;
-const rep={mode:'m',v:thisMonth,m:'all'};
+let firm='',machines=[],workers=[],refuels=[];
+let extra=0,chartUnit='mth';
+const rs={};               // row input state by key
+const P={mode:'m',v:today.slice(0,7)};
 
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 function modal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false}
-function closeModal(){$('#modal').hidden=true}
-$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.dataset.close!==undefined)closeModal()});
+function closeModal(){$('#modal').hidden=true;$('#mbox').innerHTML=''}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
 function ask(text,ok){return new Promise(r=>{modal(`<p style="font-size:18px;margin-top:0">${esc(text)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn del" id="aOk">${esc(ok)}</button><button class="btn sec" id="aNo">Zpět</button></div>`);$('#aOk').onclick=()=>{closeModal();r(true)};$('#aNo').onclick=()=>{closeModal();r(false)}})}
 function fail(e){console.error(e);toast(e&&e.code==='quota_exceeded'?'Databáze je plná – smažte staré záznamy.':'Uložení se nepovedlo, zkuste to znovu.')}
 
-/* ---------- navigation ---------- */
-const views=['tankovat','vypisy','nastaveni'];
-function show(v){if(!views.includes(v))v='tankovat';for(const x of views)$('#v-'+x).hidden=x!==v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='tankovat'&&selM)sizePad()}
+/* ---------- tabs ---------- */
+function show(v){if(v!=='nastaveni')v='prehled';$('#v-prehled').hidden=v!=='prehled';$('#v-nastaveni').hidden=v!=='nastaveni';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='prehled')drawChart()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v;show(b.dataset.v)}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
-/* ---------- header + tank view ---------- */
-function renderHead(){
-  $('#firmName').textContent=firm||'Přehled tankování strojů';
-  const sum=monthRows.reduce((a,r)=>a+(+r.liters||0),0);
-  $('#mTotal').textContent=nf.format(sum)+' l';
-  $('#mLabel').textContent=`natankováno v ${MONL[now.getMonth()]} · ${monthRows.length} tankování`;
-}
-function mLiters(id){return monthRows.filter(r=>r.machineId===id).reduce((a,r)=>a+(+r.liters||0),0)}
-function renderGrid(){
-  const g=$('#mgrid');
-  if(!machines.length){g.innerHTML=`<div class="empty">Zatím tu nejsou žádné stroje. Přidejte je v záložce <a href="#nastaveni">Firma, stroje a lidé</a>.</div>`;return}
-  g.innerHTML=machines.map(m=>{const l=m.last;return `<button class="mc" type="button" data-id="${esc(m.id)}" aria-pressed="${selM&&selM.id===m.id}"><b>${esc(m.name)}</b><small>${esc(m.fuel||'Nafta')} · ${m.unit==='km'?'kilometry':'motohodiny'}</small><small>${l?`Naposledy ${esc(fd(l.date))} · ${esc(n1.format(l.counter))} ${esc(UL[l.unit]||'')}`:'Ještě netankováno'}</small><small>Tento měsíc: ${esc(nf.format(mLiters(m.id)))} l</small></button>`}).join('');
-}
-function renderRecent(){
-  const ul=$('#recent');
-  if(!recent.length){ul.innerHTML='<li class="empty" style="cursor:default">Zatím žádné záznamy.</li>';return}
-  ul.innerHTML=recent.map(r=>`<li data-r="${esc(r.id)}"><div><b>${esc(r.machineName)}</b><small>${esc(fd(r.date))} ${esc(r.time||'')} · ${esc(r.worker)} · ${esc(n1.format(r.counter))} ${esc(UL[r.unit]||'')}</small></div><span class="l">${esc(nf.format(r.liters))} l</span></li>`).join('');
-}
-$('#recent').addEventListener('click',e=>{const li=e.target.closest('li[data-r]');if(li){const r=recent.find(x=>x.id===li.dataset.r);if(r)detail(r)}});
-
-$('#fFuel').innerHTML=FUELS.map(f=>`<option>${f}</option>`).join('');
-$('#nmFuel').innerHTML=FUELS.map(f=>`<option>${f}</option>`).join('');
-function fillWorkers(){
-  const s=$('#fWorker'),cur=s.value;
-  s.innerHTML='<option value="">– vyberte –</option>'+workers.map(w=>`<option value="${esc(w.name)}">${esc(w.name)}${w.role?' – '+esc(w.role):''}</option>`).join('')+'<option value="__other">Jiný – napsat jméno</option>';
-  if([...s.options].some(o=>o.value===cur))s.value=cur;
-}
-$('#fWorker').addEventListener('change',e=>{$('#fWorkerTxt').hidden=e.target.value!=='__other'});
-function setUnit(u){unit=u;document.querySelectorAll('#unitSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u));cntHint()}
-$('#unitSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setUnit(b.dataset.u)});
-function cntHint(){const l=selM&&selM.last;$('#fCnt').placeholder=unit==='km'?'Stav tachometru (km)':'Stav motohodin (mth)';$('#cntHint').textContent=l&&l.unit===unit?`Minule: ${n1.format(l.counter)} ${UL[unit]} (${fd(l.date)})`:''}
-
-$('#mgrid').addEventListener('click',e=>{
-  const b=e.target.closest('.mc');if(!b)return;
-  selM=machines.find(m=>m.id===b.dataset.id);if(!selM)return;
-  if(!canWrite){toast('Máte jen náhled – zápis není povolen.');return}
-  renderGrid();const f=$('#f');f.hidden=false;
-  $('#fTitle').textContent='Tankování: '+selM.name;
-  $('#fDate').value=today;const t=new Date();$('#fTime').value=`${pad(t.getHours())}:${pad(t.getMinutes())}`;
-  $('#fFuel').value=selM.fuel||'Nafta';setUnit(selM.unit||'mth');
-  $('#fLit').value='';$('#fCnt').value='';$('#fNote').value='';$('#fOk').checked=false;
-  document.querySelectorAll('#f .err').forEach(x=>x.textContent='');
-  sizePad();f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
-});
-$('#fCancel').addEventListener('click',()=>{selM=null;$('#f').hidden=true;renderGrid()});
-
-/* ---------- signature pad ---------- */
-const cv=$('#sig'),cx=cv.getContext('2d');let inked=false,drawing=false,lastW=0;
-function sizePad(){requestAnimationFrame(()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cx.lineWidth=2.4;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#10181a';lastW=r.width;inked=false;$('#sigPh').hidden=false})}
-const padRO=new ResizeObserver(()=>{const w=cv.getBoundingClientRect().width;if(w&&Math.abs(w-lastW)>2)sizePad()});padRO.observe(cv);
-const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke();inked=true;$('#sigPh').hidden=true});
-cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()});
-cv.addEventListener('pointerup',()=>drawing=false);cv.addEventListener('pointercancel',()=>drawing=false);
-$('#sigClr').addEventListener('click',sizePad);
-function sigData(){const o=document.createElement('canvas');o.width=360;o.height=120;const c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,360,120);c.drawImage(cv,0,0,360,120);return o.toDataURL('image/png')}
-
-/* ---------- save refuel ---------- */
-$('#f').addEventListener('submit',async e=>{
-  e.preventDefault();if(!db||!selM)return;
-  const E=(id,t)=>{$('#'+id).textContent=t;return !t};
-  const lit=parseFloat(String($('#fLit').value).replace(',','.')),cnt=parseFloat(String($('#fCnt').value).replace(',','.'));
-  let worker=$('#fWorker').value;if(worker==='__other')worker=$('#fWorkerTxt').value.trim();
-  const l=selM.last;
-  let ok=E('eLit',lit>0?'':'Zadejte počet litrů.');
-  ok=E('eCnt',!(cnt>=0)?'Zadejte stav počítadla.':(l&&l.unit===unit&&cnt<l.counter&&$('#fDate').value>=l.date?`Stav je nižší než minule (${n1.format(l.counter)}). Zkontrolujte ho.`:''))&&ok;
-  ok=E('eWorker',worker?'':'Vyberte, kdo tankoval.')&&ok;
-  ok=E('eSig',inked?'':'Chybí podpis.')&&ok;
-  ok=E('eOk',$('#fOk').checked?'':'Potvrďte zápis zaškrtnutím.')&&ok;
-  if(!ok||!$('#fDate').value)return;
-  const btn=$('#fSave');btn.disabled=true;
-  const rec={machineId:selM.id,machineName:selM.name,date:$('#fDate').value,time:$('#fTime').value||'',fuel:$('#fFuel').value,liters:Math.round(lit*100)/100,counter:cnt,unit,worker,note:$('#fNote').value.trim(),signature:sigData(),confirmed:true,by:uid||null,createdAt:Date.now()};
-  try{
-    await db.collection('refuels').add(rec);
-    if(!l||rec.date>=l.date)await db.doc('machines/'+selM.id).update({last:{counter:cnt,unit,date:rec.date}});
-    toast(`Uloženo: ${selM.name} · ${nf.format(rec.liters)} l`);
-    selM=null;$('#f').hidden=true;renderGrid();
-  }catch(err){fail(err)}finally{btn.disabled=false}
-});
-
-/* ---------- detail ---------- */
-async function detail(r){
-  let who='';
-  if(r.by&&U&&U.profiles){try{const p=await U.profiles([r.by]);who=(p[r.by]&&p[r.by].name)||''}catch(_){}}
-  const sig=typeof r.signature==='string'&&r.signature.startsWith('data:image/png')?`<img alt="Podpis" src="${esc(r.signature)}">`:'<p>Bez podpisu</p>';
-  modal(`<h3 style="margin:0">${esc(r.machineName)}</h3><dl><dt>Datum</dt><dd>${esc(fd(r.date))} ${esc(r.time||'')}</dd><dt>Palivo</dt><dd>${esc(r.fuel)}</dd><dt>Litrů</dt><dd>${esc(nf.format(r.liters))} l</dd><dt>Stav</dt><dd>${esc(n1.format(r.counter))} ${esc(UL[r.unit]||'')}</dd><dt>Tankoval</dt><dd>${esc(r.worker)}</dd>${r.note?`<dt>Poznámka</dt><dd>${esc(r.note)}</dd>`:''}<dt>Potvrzeno</dt><dd>${r.confirmed?'Ano':'Ne'}</dd>${who?`<dt>Zapsal účet</dt><dd>${esc(who)}</dd>`:''}</dl>${sig}<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${canWrite?'<button class="btn del sm" id="dDel">Smazat záznam</button>':''}<button class="btn sec sm" data-close>Zavřít</button></div>`);
-  const d=$('#dDel');if(d)d.onclick=async()=>{if(await ask(`Opravdu smazat tankování ${r.machineName} z ${fd(r.date)}?`,'Smazat')){try{await db.doc('refuels/'+r.id).delete();toast('Záznam smazán')}catch(e){fail(e)}}};
-}
-
-/* ---------- reports ---------- */
-function range(){const v=rep.v;if(rep.mode==='d')return[v,v];if(rep.mode==='m')return[v+'-01',v+'-31'];return[v+'-01-01',v+'-12-31']}
-function pLabel(){const v=rep.v;if(rep.mode==='d')return fd(v);if(rep.mode==='m'){const[y,m]=v.split('-');return `${MON[+m-1]||''} ${y}`}return 'rok '+v}
+/* ---------- period ---------- */
+function range(){const v=P.v;if(P.mode==='d')return[v,v];if(P.mode==='m')return[v+'-01',v+'-31'];return[v+'-01-01',v+'-12-31']}
+function pLabel(){const v=P.v;if(P.mode==='d')return fd(v);if(P.mode==='m'){const[y,m]=v.split('-');return `${MON[+m-1]||''} ${y}`}return 'rok '+v}
+function inP(r){const[a,b]=range();return r.date>=a&&r.date<=b}
 function setMode(m){
-  rep.mode=m;document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  P.mode=m;document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   const i=$('#pVal');
-  if(m==='d'){i.type='date';i.value=today}else if(m==='m'){i.type='month';i.value=thisMonth;i.placeholder='RRRR-MM'}else{i.type='number';i.min=2000;i.max=2100;i.value=now.getFullYear()}
-  rep.v=i.value;subRep();
+  if(m==='d'){i.type='date';i.value=today;$('#pLbl').textContent='Den'}
+  else if(m==='m'){i.type='month';i.value=today.slice(0,7);i.placeholder='RRRR-MM';$('#pLbl').textContent='Měsíc'}
+  else{i.type='number';i.min=2000;i.max=2100;i.value=now.getFullYear();$('#pLbl').textContent='Rok'}
+  P.v=String(i.value);renderData();
 }
 $('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
-$('#pVal').addEventListener('change',e=>{const v=e.target.value.trim();const ok=rep.mode==='d'?/^\d{4}-\d\d-\d\d$/.test(v):rep.mode==='m'?/^\d{4}-\d\d$/.test(v):/^\d{4}$/.test(v);if(ok){rep.v=v;subRep()}});
-$('#pMach').addEventListener('change',e=>{rep.m=e.target.value;renderRep()});
-function fillMachSel(){const s=$('#pMach'),c=s.value||'all';s.innerHTML='<option value="all">Všechny stroje</option>'+machines.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');s.value=[...s.options].some(o=>o.value===c)?c:'all';rep.m=s.value}
-function subRep(){
-  if(!db)return;if(repUnsub)repUnsub();
-  const[a,b]=range();
-  repUnsub=db.collection('refuels').where('date','>=',a).where('date','<=',b).onSnapshot(s=>{repRows=s.docs.map(d=>({id:d.id,...d.data()}));renderRep()},e=>{console.error(e);$('#dlNote').textContent='Výpis se nepodařilo načíst.'});
-}
-function repData(){
-  const rows=repRows.filter(r=>rep.m==='all'||r.machineId===rep.m).sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||'')));
-  const prev={};
-  for(const r of rows){const k=r.machineId+'|'+r.unit,p=prev[k];r._c='';if(p){const d=r.counter-p.counter;if(d>0)r._c=r.unit==='km'?n1.format(r.liters/d*100)+' l/100 km':n1.format(r.liters/d)+' l/mth'}prev[k]=r}
-  const by={};for(const r of rows){const k=r.machineName||'?';by[k]=by[k]||{l:0,n:0};by[k].l+=+r.liters||0;by[k].n++}
-  const total=rows.reduce((a,r)=>a+(+r.liters||0),0);
-  return{rows,by:Object.entries(by).sort((a,b)=>b[1].l-a[1].l),total};
-}
-function renderRep(){
-  const{rows,by,total}=repData();
-  $('#stats').innerHTML=[[nf.format(total)+' l','celkem natankováno · '+pLabel()],[rows.length,'počet tankování'],[by.length,'strojů'],[rows.length?nf.format(total/rows.length)+' l':'–','průměr na tankování']].map(([a,b])=>`<div class="stat"><div class="big">${esc(a)}</div><small>${esc(b)}</small></div>`).join('');
-  const mx=Math.max(1,...by.map(b=>b[1].l));
-  $('#bars').innerHTML=by.length>1?by.map(([k,v])=>`<div><span>${esc(k)}</span><i style="width:${(v.l/mx*100).toFixed(1)}%"></i><em>${esc(nf.format(v.l))} l</em></div>`).join(''):'';
-  const tb=$('#tbl tbody');
-  tb.innerHTML=rows.length?rows.map(r=>`<tr data-r="${esc(r.id)}"><td>${esc(fd(r.date))} ${esc(r.time||'')}</td><td>${esc(r.machineName)}</td><td>${esc(r.fuel)}</td><td class="num"><b>${esc(nf.format(r.liters))}</b></td><td class="num">${esc(n1.format(r.counter))} ${esc(UL[r.unit]||'')}</td><td class="num">${esc(r._c||'–')}</td><td>${esc(r.worker)}</td><td>${typeof r.signature==='string'&&r.signature.startsWith('data:image/png')?`<img alt="podpis" src="${esc(r.signature)}">`:'–'}</td></tr>`).join(''):`<tr><td colspan="8" style="color:var(--mut);cursor:default">Za ${esc(pLabel())} nejsou žádná tankování.</td></tr>`;
-}
-$('#tbl tbody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-r]');if(tr){const r=repRows.find(x=>x.id===tr.dataset.r);if(r)detail(r)}});
+$('#pVal').addEventListener('change',e=>{const v=e.target.value.trim();if(P.mode==='d'?/^\d{4}-\d\d-\d\d$/.test(v):P.mode==='m'?/^\d{4}-\d\d$/.test(v):/^\d{4}$/.test(v)){P.v=v;renderData()}});
 
-/* ---------- exports ---------- */
+/* ---------- consumption ---------- */
+function enrich(){
+  const s=[...refuels].sort((a,b)=>(a.date+(a.time||'')+a.createdAt).localeCompare(b.date+(b.time||'')+b.createdAt));
+  const prev={};
+  for(const r of s){const k=r.machineId+'|'+r.unit,p=prev[k];r._d=0;r._cv=null;if(p){const d=r.counter-p.counter;if(d>0){r._d=d;r._cv=r.unit==='km'?r.liters/d*100:r.liters/d}}prev[k]=r}
+  refuels=s;
+}
+const cTxt=r=>r._cv==null?'–':n2.format(r._cv)+(r.unit==='km'?' l/100 km':' l/MTH');
+function avgC(list,unit){let L=0,D=0;for(const r of list)if(r._d>0&&r.unit===unit){L+=r.liters;D+=r._d}return D?(unit==='km'?L/D*100:L/D):null}
+
+/* ---------- machine rows ---------- */
+function rowList(){const l=machines.map(m=>({key:m.id,m}));const n=Math.max(0,5-machines.length)+extra;for(let i=0;i<n;i++)l.push({key:'new'+i,m:null});return l}
+function st(key,m){return rs[key]||(rs[key]={date:today,lit:'',cnt:'',unit:m?.unit||'mth'})}
+function renderRows(){
+  const el=$('#rows');
+  el.innerHTML=rowList().map(({key,m},i)=>{const s=st(key,m);const u=m?(m.unit||'mth'):s.unit;return `<div class="mr" data-k="${esc(key)}">
+    <span class="no">${i+1}</span>
+    <div class="c-name"><span class="ml">Název stroje</span><input data-f="name" value="${esc(m?m.name:'')}" placeholder="Název stroje, např. Bagr JCB" aria-label="Název stroje ${i+1}"${canWrite?'':' disabled'}></div>
+    <div><span class="ml">Datum tankování</span><input data-f="date" type="date" value="${esc(s.date)}" aria-label="Datum tankování"></div>
+    <div><span class="ml">Litrů</span><input data-f="lit" inputmode="decimal" value="${esc(s.lit)}" placeholder="0" aria-label="Litrů"></div>
+    <div class="c-cnt"><span class="ml">Stav – MTH / km</span><div class="cnt"><div class="seg sm" data-f="unit"><button type="button" data-u="mth" aria-pressed="${u!=='km'}">MTH</button><button type="button" data-u="km" aria-pressed="${u==='km'}">km</button></div><input data-f="cnt" inputmode="decimal" value="${esc(s.cnt)}" placeholder="${m&&m.last&&m.last.unit===u?'minule '+esc(n1.format(m.last.counter)):'stav'}" aria-label="Stav počítadla"></div></div>
+    <div class="c-tot tot" data-tot="${esc(key)}"></div>
+    <div class="acts"><button class="btn" type="button" data-a="save"${canWrite?'':' disabled'}>Zapsat</button><button class="btn sec" type="button" data-a="dl"${m?'':' disabled'}>Stáhnout</button></div>
+    <div class="err" data-err></div></div>`}).join('');
+  renderTotals();
+}
+function renderTotals(){
+  for(const {key,m} of rowList()){
+    const c=document.querySelector(`[data-tot="${CSS.escape(key)}"]`);if(!c)continue;
+    if(!m){c.innerHTML='<small>–</small>';continue}
+    const l=refuels.filter(r=>r.machineId===m.id&&inP(r));const sum=l.reduce((a,r)=>a+(+r.liters||0),0);const u=m.unit||'mth';const av=avgC(l,u);
+    c.innerHTML=`<b>${esc(nf.format(sum))} l</b><small>${l.length}× tankováno${av!=null?' · Ø '+esc(n2.format(av))+(u==='km'?' l/100 km':' l/MTH'):''}</small>`;
+  }
+}
+$('#rows').addEventListener('input',e=>{const row=e.target.closest('.mr'),f=e.target.dataset.f;if(!row||!f||f==='name')return;const m=machines.find(x=>x.id===row.dataset.k);st(row.dataset.k,m)[f]=e.target.value});
+$('#rows').addEventListener('change',async e=>{
+  const row=e.target.closest('.mr');if(!row||e.target.dataset.f!=='name'||!db)return;
+  const key=row.dataset.k,name=e.target.value.trim(),m=machines.find(x=>x.id===key);
+  try{
+    if(m){if(name&&name!==m.name){await db.doc('machines/'+m.id).update({name});toast('Název uložen')}else if(!name)e.target.value=m.name}
+    else if(name){const s=st(key,null);const ref=db.collection('machines').doc();rs[ref.id]={...s};delete rs[key];await ref.set({name,unit:s.unit,fuel:'Nafta',createdAt:Date.now()});toast('Stroj přidán: '+name)}
+  }catch(err){fail(err)}
+});
+$('#rows').addEventListener('click',async e=>{
+  const row=e.target.closest('.mr');if(!row)return;const key=row.dataset.k,m=machines.find(x=>x.id===key);
+  const ub=e.target.closest('[data-f=unit] button');
+  if(ub){const u=ub.dataset.u;st(key,m).unit=u;ub.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===ub));if(m&&m.unit!==u&&db&&canWrite){try{await db.doc('machines/'+m.id).update({unit:u})}catch(err){fail(err)}}return}
+  const a=e.target.closest('[data-a]');if(!a)return;
+  if(a.dataset.a==='dl'&&m)dlMenu(m.id);
+  if(a.dataset.a==='save')startSave(row,key,m);
+});
+$('#addRow').addEventListener('click',()=>{extra++;renderRows();const r=[...document.querySelectorAll('.mr')].pop();r&&r.querySelector('[data-f=name]').focus()});
+
+/* ---------- save flow ---------- */
+function startSave(row,key,m){
+  const er=row.querySelector('[data-err]');const s=st(key,m);
+  if(!m){er.textContent='Nejdřív napište název stroje.';return}
+  const lit=num(s.lit),cnt=num(s.cnt),u=m.unit||'mth',l=m.last;
+  if(!s.date){er.textContent='Vyplňte datum tankování.';return}
+  if(!(lit>0)){er.textContent='Zadejte počet litrů.';return}
+  if(!(cnt>=0)){er.textContent=`Zadejte stav ${u==='km'?'kilometrů':'motohodin'}.`;return}
+  if(l&&l.unit===u&&cnt<l.counter&&s.date>=l.date){er.textContent=`Stav ${n1.format(cnt)} je nižší než minule (${n1.format(l.counter)} ${UL(u)}). Zkontrolujte ho.`;return}
+  er.textContent='';
+  const t=new Date();
+  modal(`<h3>Zapsat tankování</h3><p style="margin:0">${esc(m.name)} · ${esc(fd(s.date))} · <b>${esc(nf.format(lit))} l</b> · ${esc(n1.format(cnt))} ${UL(u)}</p>
+  <div class="row" style="margin-top:14px"><div><label for="zFuel">Pohonná hmota</label><select id="zFuel">${FUELS.map(f=>`<option${f===(m.fuel||'Nafta')?' selected':''}>${f}</option>`).join('')}</select></div><div><label for="zTime">Čas</label><input id="zTime" type="time" value="${pad(t.getHours())}:${pad(t.getMinutes())}"></div></div>
+  <div style="margin-top:12px"><label for="zW">Tankoval – zmocněný pracovník</label><select id="zW"><option value="">– vyberte –</option>${workers.map(w=>`<option value="${esc(w.name)}">${esc(w.name)}${w.role?' – '+esc(w.role):''}</option>`).join('')}<option value="__o">Jiný – napsat jméno</option></select><input id="zWt" placeholder="Jméno a příjmení" style="margin-top:8px" hidden></div>
+  <div style="margin-top:12px"><label for="zN">Poznámka</label><input id="zN" placeholder="např. číslo dokladu"></div>
+  <div style="margin-top:12px"><span class="lbl">Podpis pracovníka</span><div class="pad"><canvas id="sig"></canvas><span id="sigPh">Podepište se prstem nebo myší</span></div><button type="button" class="btn sec" id="sigClr" style="margin-top:8px;min-height:40px">Smazat podpis</button></div>
+  <label class="chk"><input type="checkbox" id="zOk"> Potvrzuji, že údaje jsou pravdivé a tankoval(a) jsem jako zmocněný pracovník.</label>
+  <p class="err" id="zErr"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="zSave">Uložit tankování</button><button class="btn sec" data-close>Zrušit</button></div>`);
+  $('#zW').onchange=e=>{$('#zWt').hidden=e.target.value!=='__o'};
+  const sp=sigPad($('#sig'),$('#sigPh'));$('#sigClr').onclick=sp.clear;
+  $('#zSave').onclick=async()=>{
+    let w=$('#zW').value;if(w==='__o')w=$('#zWt').value.trim();
+    const ze=$('#zErr');
+    if(!w){ze.textContent='Vyberte, kdo tankoval.';return}
+    if(!sp.inked()){ze.textContent='Chybí podpis.';return}
+    if(!$('#zOk').checked){ze.textContent='Potvrďte zápis zaškrtnutím.';return}
+    const b=$('#zSave');b.disabled=true;
+    const rec={machineId:m.id,machineName:m.name,date:s.date,time:$('#zTime').value||'',fuel:$('#zFuel').value,liters:Math.round(lit*100)/100,counter:cnt,unit:u,worker:w,note:$('#zN').value.trim(),confirmed:true,hasSig:true,by:uid||null,createdAt:Date.now()};
+    try{
+      const ref=db.collection('refuels').doc();await ref.set(rec);
+      await db.doc('sigs/'+ref.id).set({png:sp.data()});
+      if(!l||rec.date>=l.date)await db.doc('machines/'+m.id).update({last:{counter:cnt,unit:u,date:rec.date}});
+      s.lit='';s.cnt='';closeModal();renderRows();toast(`Zapsáno: ${m.name} · ${nf.format(rec.liters)} l`);
+    }catch(err){b.disabled=false;fail(err)}
+  };
+}
+function sigPad(cv,ph){
+  const cx=cv.getContext('2d');let ink=false,dn=false;
+  const size=()=>{const r=cv.getBoundingClientRect();const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cx.lineWidth=2.4;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#10181a';ink=false;ph.hidden=false};
+  requestAnimationFrame(size);
+  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener('pointerdown',e=>{dn=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke();ink=true;ph.hidden=true});
+  cv.addEventListener('pointermove',e=>{if(!dn)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()});
+  cv.addEventListener('pointerup',()=>dn=false);cv.addEventListener('pointercancel',()=>dn=false);
+  return{clear:size,inked:()=>ink,data:()=>{const o=document.createElement('canvas');o.width=360;o.height=120;const c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,360,120);c.drawImage(cv,0,0,360,120);return o.toDataURL('image/png')}};
+}
+
+/* ---------- records + detail ---------- */
+function renderRecords(){
+  const l=refuels.filter(inP).slice().reverse();
+  $('#recHead').textContent='Záznamy – '+pLabel();
+  $('#rec').innerHTML=l.length?l.map(r=>`<tr data-r="${esc(r.id)}"><td>${esc(fd(r.date))}</td><td>${esc(r.machineName)}</td><td class="num"><b>${esc(nf.format(r.liters))}</b></td><td class="num">${esc(n1.format(r.counter))} ${UL(r.unit)}</td><td class="num hide-s">${esc(cTxt(r))}</td><td class="hide-s">${esc(r.worker)}</td></tr>`).join(''):`<tr><td colspan="6" style="color:var(--mut);cursor:default">Za ${esc(pLabel())} zatím žádné tankování.</td></tr>`;
+}
+$('#rec').addEventListener('click',e=>{const tr=e.target.closest('tr[data-r]');if(tr){const r=refuels.find(x=>x.id===tr.dataset.r);if(r)detail(r)}});
+async function getSig(r){if(typeof r.signature==='string')return r.signature;if(!r.hasSig||!db)return'';try{const s=await db.doc('sigs/'+r.id).get();const p=s.exists&&s.data().png;return typeof p==='string'&&p.startsWith('data:image/png')?p:''}catch(_){return''}}
+async function detail(r){
+  modal(`<h3>${esc(r.machineName)}</h3><dl><dt>Datum</dt><dd>${esc(fd(r.date))} ${esc(r.time||'')}</dd><dt>Palivo</dt><dd>${esc(r.fuel)}</dd><dt>Litrů</dt><dd>${esc(nf.format(r.liters))} l</dd><dt>Stav</dt><dd>${esc(n1.format(r.counter))} ${UL(r.unit)}</dd><dt>Spotřeba</dt><dd>${esc(cTxt(r))}</dd><dt>Tankoval</dt><dd>${esc(r.worker)}</dd>${r.note?`<dt>Poznámka</dt><dd>${esc(r.note)}</dd>`:''}<dt>Potvrzeno</dt><dd>${r.confirmed?'Ano':'Ne'}</dd><dt>Zapsal účet</dt><dd id="dWho">–</dd></dl><div id="dSig" class="hint">Načítám podpis…</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${canWrite?'<button class="btn del" id="dDel">Smazat záznam</button>':''}<button class="btn sec" data-close>Zavřít</button></div>`);
+  const d=$('#dDel');if(d)d.onclick=async()=>{if(await ask(`Opravdu smazat tankování ${r.machineName} z ${fd(r.date)}?`,'Smazat')){try{await db.doc('refuels/'+r.id).delete();await db.doc('sigs/'+r.id).delete();toast('Záznam smazán')}catch(e){fail(e)}}};
+  const sg=await getSig(r);const box=$('#dSig');if(box){if(sg){box.innerHTML='';const im=new Image();im.alt='Podpis';im.src=sg;box.appendChild(im)}else box.textContent='Bez podpisu'}
+  if(r.by&&U&&U.profiles){try{const p=await U.profiles([r.by]);const w=$('#dWho');if(w)w.textContent=(p[r.by]&&p[r.by].name)||'–'}catch(_){}}
+}
+
+/* ---------- chart ---------- */
+function buckets(){
+  const v=P.v;
+  if(P.mode==='d'){const[y,m]=v.split('-').map(Number);const n=new Date(y,m,0).getDate();return{title:`po dnech – ${MON[m-1]} ${y}`,b:Array.from({length:n},(_,i)=>({k:`${y}-${pad(m)}-${pad(i+1)}`,lab:String(i+1),f:r=>r.date===`${y}-${pad(m)}-${pad(i+1)}`}))}}
+  if(P.mode==='m'){const y=v.slice(0,4);return{title:`po měsících – rok ${y}`,b:MSH.map((s,i)=>({lab:s,f:r=>r.date.slice(0,7)===`${y}-${pad(i+1)}`}))}}
+  const y=+v,min=Math.min(y-4,...refuels.map(r=>+r.date.slice(0,4)).filter(Boolean));const b=[];for(let i=Math.max(min,y-9);i<=y;i++)b.push({lab:String(i),f:r=>r.date.slice(0,4)===String(i)});return{title:'po letech',b};
+}
+function curve(p){if(p.length<2)return'';let d=`M${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=` C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}return d}
+function drawChart(){
+  const s=$('#chart');if(!s||$('#v-prehled').hidden)return;
+  const both=machines.some(m=>m.unit==='km')&&machines.some(m=>m.unit!=='km');$('#chUnit').hidden=!both;
+  if(!both)chartUnit=machines.some(m=>m.unit==='km')&&!machines.some(m=>m.unit!=='km')?'km':'mth';
+  document.querySelectorAll('#chUnit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===chartUnit));
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const{title,b}=buckets();const ms=machines.filter(m=>(m.unit||'mth')===chartUnit);
+  const series=ms.map((m,i)=>({m,col:COL[machines.indexOf(m)%COL.length],v:b.map(k=>avgC(refuels.filter(r=>r.machineId===m.id&&k.f(r)),chartUnit))}));
+  const unitL=chartUnit==='km'?'l/100 km':'l/MTH';
+  $('#chNote').textContent=`${unitL} · ${title}`;
+  const all=series.flatMap(x=>x.v).filter(v=>v!=null);
+  const narrow=W<520,L=narrow?34:46,R=12,T=14,B=28,iw=W-L-R,ih=H-T-B;
+  let mx=all.length?Math.max(...all)*1.15:10;const step=Math.pow(10,Math.floor(Math.log10(mx/4)));const tk=[1,2,2.5,5,10].map(x=>x*step).find(x=>mx/x<=5)||step*10;mx=Math.ceil(mx/tk)*tk;
+  const X=i=>L+(b.length===1?iw/2:i*iw/(b.length-1)),Y=v=>T+ih-v/mx*ih;
+  let g='';
+  for(let v=0;v<=mx+1e-9;v+=tk)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${esc(n1.format(v))}</text>`;
+  const every=Math.ceil(b.length/(narrow?6:14));
+  b.forEach((k,i)=>{if(i%every===0||i===b.length-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${esc(k.lab)}</text>`});
+  for(const se of series){const p=se.v.map((v,i)=>v==null?null:[X(i),Y(v),v,i]).filter(Boolean);
+    if(p.length>1)g+=`<path d="${curve(p)}" fill="none" stroke="${se.col}" stroke-width="2.5"/>`;
+    for(const q of p)g+=`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${se.col}" stroke="var(--card)" stroke-width="1.5"><title>${esc(se.m.name)} · ${esc(b[q[3]].lab)}: ${esc(n2.format(q[2]))} ${unitL}</title></circle>`}
+  if(!all.length)g+=`<text x="${L+iw/2}" y="${T+ih/2}" text-anchor="middle" font-size="15" fill="var(--mut)">Spotřeba se spočítá od druhého tankování stroje.</text>`;
+  s.innerHTML=g;
+  $('#legend').innerHTML=series.map(se=>{const a=avgC(refuels.filter(r=>r.machineId===se.m.id&&b.some(k=>k.f(r))),chartUnit);return `<span><i style="background:${se.col}"></i>${esc(se.m.name)}${a!=null?` – Ø ${esc(n2.format(a))} ${unitL}`:''}</span>`}).join('');
+}
+$('#chUnit').addEventListener('click',e=>{const b=e.target.closest('button');if(b){chartUnit=b.dataset.u;drawChart()}});
+const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe($('#chart'));
+
+/* ---------- header ---------- */
+function renderHead(){
+  $('#firmName').textContent=firm||'Přehled tankování strojů';
+  const l=refuels.filter(inP);$('#hTotal').textContent=nf.format(l.reduce((a,r)=>a+(+r.liters||0),0))+' l';
+  $('#hLabel').textContent=`natankováno · ${pLabel()} · ${l.length} tankování`;
+  $('#totHead').textContent=`Celkem – ${P.mode==='d'?'den':P.mode==='m'?'měsíc':'rok'}`;
+}
+function renderData(){renderHead();renderTotals();renderRecords();drawChart()}
+
+/* ---------- downloads ---------- */
 const libs={};
 function load(src){return libs[src]||(libs[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete libs[src];no(new Error('lib'))};document.head.appendChild(s)}))}
-function fname(ext){const m=rep.m==='all'?'':'_'+(machines.find(x=>x.id===rep.m)?.name||'stroj').replace(/[^\p{L}\p{N}]+/gu,'-');return `evidence-phm_${rep.v}${m}.${ext}`}
-function mLabel(){return rep.m==='all'?'Všechny stroje':(machines.find(x=>x.id===rep.m)?.name||'')}
-async function save(filename,data){
-  if(!DL){toast('Stahování zde není dostupné.');return}
-  try{await DL.save({filename,data});toast('Soubor připraven')}catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='host_unavailable')toast('Stáhněte prosím v prohlížeči nebo na počítači.');else toast('Stažení se nepovedlo.')}
+function dlMenu(mid){
+  const m=machines.find(x=>x.id===mid);const nm=m?m.name:'Všechny stroje';
+  modal(`<h3>Stáhnout výpis</h3><p style="margin:0">${esc(nm)} · ${esc(pLabel())}</p><p class="hint">Období přepnete nad tabulkou (denní, měsíční, roční).</p>${DL?'':'<p class="err">Stahování v tomto zobrazení není dostupné – otevřete aplikaci v prohlížeči.</p>'}<div class="dlb"><button class="btn" data-x="pdf"${DL?'':' disabled'}>PDF</button><button class="btn sec" data-x="xlsx"${DL?'':' disabled'}>Excel (.xlsx)</button><button class="btn sec" data-x="csv"${DL?'':' disabled'}>CSV</button><button class="btn sec" data-close>Zavřít</button></div>`);
+  $('#mbox').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>exportIt(b.dataset.x,mid,b));
 }
-function busy(b,on,t){b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=t}else if(b.dataset.t)b.textContent=b.dataset.t}
-$('#dCsv').addEventListener('click',()=>{
-  const{rows,total}=repData();const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-  const L=[['Datum','Čas','Stroj','Palivo','Litrů','Stav','Jednotka','Spotřeba','Tankoval','Podepsáno','Poznámka'].map(q).join(';')];
-  for(const r of rows)L.push([fd(r.date),r.time,r.machineName,r.fuel,String(r.liters).replace('.',','),String(r.counter).replace('.',','),r.unit,r._c,r.worker,r.confirmed?'Ano':'Ne',r.note].map(q).join(';'));
-  L.push(['Celkem','','','',String(Math.round(total*100)/100).replace('.',',')].map(q).join(';'));
-  save(fname('csv'),'﻿'+L.join('\r\n'));
-});
-$('#dXls').addEventListener('click',async e=>{
-  const b=e.currentTarget;busy(b,true,'Připravuji…');
+$('#dlAll').addEventListener('click',()=>dlMenu('all'));
+function data(mid){
+  const rows=refuels.filter(r=>inP(r)&&(mid==='all'||r.machineId===mid));
+  const by={};for(const r of rows){const k=r.machineName||'?';by[k]=by[k]||{l:0,n:0};by[k].l+=+r.liters||0;by[k].n++}
+  return{rows,by:Object.entries(by).sort((a,b)=>b[1].l-a[1].l),total:rows.reduce((a,r)=>a+(+r.liters||0),0)};
+}
+async function save(filename,d){try{await DL.save({filename,data:d});toast('Soubor připraven');closeModal()}catch(e){if(e&&e.code==='declined')return;toast(e&&e.code==='host_unavailable'?'Stáhněte prosím v prohlížeči nebo na počítači.':'Stažení se nepovedlo.')}}
+async function exportIt(x,mid,btn){
+  const m=machines.find(k=>k.id===mid);const nm=m?m.name:'Všechny stroje';
+  const fn=`evidence-phm_${P.v}${m?'_'+m.name.replace(/[^\p{L}\p{N}]+/gu,'-'):''}.${x}`;
+  const{rows,by,total}=data(mid);const t0=btn.textContent;btn.disabled=true;btn.textContent='Připravuji…';
   try{
-    await load('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
-    const{rows,by,total}=repData();
-    const A=[[firm||'Přehled tankování strojů'],['Výpis tankování – '+pLabel()+' – '+mLabel()],[],['Datum','Čas','Stroj','Palivo','Litrů','Stav počítadla','Jednotka','Spotřeba','Tankoval','Podepsáno a potvrzeno','Poznámka']];
-    for(const r of rows)A.push([fd(r.date),r.time,r.machineName,r.fuel,+r.liters,+r.counter,r.unit,r._c,r.worker,r.confirmed?'Ano':'Ne',r.note||'']);
-    A.push([],['Celkem','','','',Math.round(total*100)/100]);
-    const ws=XLSX.utils.aoa_to_sheet(A);ws['!cols']=[12,7,24,16,9,14,9,15,22,12,28].map(w=>({wch:w}));
-    const B=[['Stroj','Litrů','Počet tankování'],...by.map(([k,v])=>[k,Math.round(v.l*100)/100,v.n]),['Celkem',Math.round(total*100)/100,rows.length]];
-    const ws2=XLSX.utils.aoa_to_sheet(B);ws2['!cols']=[{wch:28},{wch:10},{wch:16}];
-    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Tankování');XLSX.utils.book_append_sheet(wb,ws2,'Souhrn dle strojů');
-    await save(fname('xlsx'),XLSX.write(wb,{bookType:'xlsx',type:'array'}));
-  }catch(err){console.error(err);toast('Excel se nepodařilo vytvořit.')}finally{busy(b,false)}
-});
-$('#dPdf').addEventListener('click',async e=>{
-  const b=e.currentTarget;busy(b,true,'Připravuji PDF…');const host=$('#printhost');
-  try{
-    await Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')]);
-    const{rows,by,total}=repData();const per=16,pages=[];
-    for(let i=0;i<rows.length;i+=per)pages.push(rows.slice(i,i+per));if(!pages.length)pages.push([]);
-    const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
-    const stamp=new Date().toLocaleString('cs-CZ');
-    for(let p=0;p<pages.length;p++){
-      const last=p===pages.length-1;
-      host.innerHTML=`<div class="pp"><div class="ph"><div><h1>Výpis tankování PHM</h1><div>${esc(firm||'')}</div></div><div style="text-align:right"><b>${esc(pLabel())}</b><br>${esc(mLabel())}</div></div>
-      <table><thead><tr><th>Datum</th><th>Stroj</th><th>Palivo</th><th class="num">Litrů</th><th class="num">Stav</th><th class="num">Spotřeba</th><th>Tankoval</th><th>Podpis</th></tr></thead><tbody>${pages[p].map(r=>`<tr><td>${esc(fd(r.date))} ${esc(r.time||'')}</td><td>${esc(r.machineName)}</td><td>${esc(r.fuel)}</td><td class="num"><b>${esc(nf.format(r.liters))}</b></td><td class="num">${esc(n1.format(r.counter))} ${esc(UL[r.unit]||'')}</td><td class="num">${esc(r._c||'–')}</td><td>${esc(r.worker)}</td><td>${typeof r.signature==='string'&&r.signature.startsWith('data:image/png')?`<img src="${esc(r.signature)}">`:'–'}</td></tr>`).join('')||'<tr><td colspan="8">Žádná tankování v tomto období.</td></tr>'}</tbody></table>
-      ${last?`<div style="display:flex;gap:40px;margin-top:16px;align-items:flex-start"><div><b style="font-size:22px">Celkem ${esc(nf.format(total))} l</b><br>${rows.length} tankování</div><div style="flex:1">${by.map(([k,v])=>`${esc(k)}: <b>${esc(nf.format(v.l))} l</b> (${v.n}×)`).join(' &nbsp;·&nbsp; ')}</div><div>Zkontroloval: ______________________</div></div>`:''}
-      <div class="pf"><span>Evidence PHM · vytvořeno ${esc(stamp)}</span><span>Strana ${p+1} z ${pages.length}</span></div></div>`;
-      const c=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false});
-      if(p)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,297,210);
-    }
-    await save(fname('pdf'),doc.output('arraybuffer'));
-  }catch(err){console.error(err);toast('PDF se nepodařilo vytvořit.')}finally{host.innerHTML='';busy(b,false)}
-});
+    if(x==='csv'){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;const c=v=>String(v??'').replace('.',',');
+      const L=[['Datum','Čas','Stroj','Palivo','Litrů','Stav','Jednotka','Spotřeba','Tankoval','Potvrzeno','Poznámka'].map(q).join(';')];
+      for(const r of rows)L.push([fd(r.date),r.time,r.machineName,r.fuel,c(r.liters),c(r.counter),UL(r.unit),r._cv==null?'':cTxt(r),r.worker,r.confirmed?'Ano':'Ne',r.note].map(q).join(';'));
+      L.push(['Celkem','','','',c(Math.round(total*100)/100)].map(q).join(';'));await save(fn,'﻿'+L.join('\r\n'))}
+    else if(x==='xlsx'){await load('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+      const A=[[firm||'Evidence PHM'],['Výpis tankování – '+pLabel()+' – '+nm],[],['Datum','Čas','Stroj','Palivo','Litrů','Stav počítadla','Jednotka','Spotřeba','Tankoval','Podepsáno a potvrzeno','Poznámka']];
+      for(const r of rows)A.push([fd(r.date),r.time,r.machineName,r.fuel,+r.liters,+r.counter,UL(r.unit),r._cv==null?'':cTxt(r),r.worker,r.confirmed?'Ano':'Ne',r.note||'']);
+      A.push([],['Celkem','','','',Math.round(total*100)/100]);
+      const ws=XLSX.utils.aoa_to_sheet(A);ws['!cols']=[12,7,24,16,9,14,9,15,22,12,28].map(w=>({wch:w}));
+      const ws2=XLSX.utils.aoa_to_sheet([['Stroj','Litrů','Počet tankování'],...by.map(([k,v])=>[k,Math.round(v.l*100)/100,v.n]),['Celkem',Math.round(total*100)/100,rows.length]]);ws2['!cols']=[{wch:28},{wch:10},{wch:16}];
+      const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Tankování');XLSX.utils.book_append_sheet(wb,ws2,'Souhrn dle strojů');
+      await save(fn,XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+    else await pdf(fn,nm,rows,by,total);
+  }catch(err){console.error(err);toast('Soubor se nepodařilo vytvořit.')}finally{if(btn.isConnected){btn.disabled=false;btn.textContent=t0}}
+}
+async function pdf(fn,nm,rows,by,total){
+  await Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'),load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')]);
+  const sigs={};for(let i=0;i<rows.length;i+=10)await Promise.all(rows.slice(i,i+10).map(async r=>{sigs[r.id]=await getSig(r)}));
+  const per=16,pages=[];for(let i=0;i<rows.length;i+=per)pages.push(rows.slice(i,i+per));if(!pages.length)pages.push([]);
+  const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});const host=$('#printhost');const stamp=new Date().toLocaleString('cs-CZ');
+  try{for(let p=0;p<pages.length;p++){const last=p===pages.length-1;
+    host.innerHTML=`<div class="pp"><div class="ph"><div><h1>Výpis tankování PHM</h1><div>${esc(firm)}</div></div><div style="text-align:right"><b>${esc(pLabel())}</b><br>${esc(nm)}</div></div>
+    <table><thead><tr><th>Datum</th><th>Stroj</th><th>Palivo</th><th class="num">Litrů</th><th class="num">Stav</th><th class="num">Spotřeba</th><th>Tankoval</th><th>Podpis</th></tr></thead><tbody>${pages[p].map(r=>`<tr><td>${esc(fd(r.date))} ${esc(r.time||'')}</td><td>${esc(r.machineName)}</td><td>${esc(r.fuel)}</td><td class="num"><b>${esc(nf.format(r.liters))}</b></td><td class="num">${esc(n1.format(r.counter))} ${UL(r.unit)}</td><td class="num">${esc(cTxt(r))}</td><td>${esc(r.worker)}</td><td>${sigs[r.id]?`<img src="${esc(sigs[r.id])}">`:'–'}</td></tr>`).join('')||'<tr><td colspan="8">Žádná tankování v tomto období.</td></tr>'}</tbody></table>
+    ${last?`<div style="display:flex;gap:40px;margin-top:16px"><div><b style="font-size:22px">Celkem ${esc(nf.format(total))} l</b><br>${rows.length} tankování</div><div style="flex:1">${by.map(([k,v])=>`${esc(k)}: <b>${esc(nf.format(v.l))} l</b> (${v.n}×)`).join(' &nbsp;·&nbsp; ')}</div><div>Zkontroloval: ______________________</div></div>`:''}
+    <div class="pf"><span>Evidence PHM · vytvořeno ${esc(stamp)}</span><span>Strana ${p+1} z ${pages.length}</span></div></div>`;
+    const c=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false});
+    if(p)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,297,210)}
+  }finally{host.innerHTML=''}
+  await save(fn,doc.output('arraybuffer'));
+}
 
 /* ---------- settings ---------- */
 function renderSettings(){
   if(document.activeElement!==$('#sFirm'))$('#sFirm').value=firm;
-  $('#sMach').innerHTML=machines.length?machines.map(m=>`<div class="srow" data-id="${esc(m.id)}"><input data-k="name" value="${esc(m.name)}" aria-label="Název stroje"><select data-k="unit"><option value="mth"${m.unit!=='km'?' selected':''}>Motohodiny</option><option value="km"${m.unit==='km'?' selected':''}>Kilometry</option></select><select data-k="fuel">${FUELS.map(f=>`<option${f===(m.fuel||'Nafta')?' selected':''}>${f}</option>`).join('')}</select><button class="btn del sm" data-del type="button">Smazat</button></div>`).join(''):'<p class="hint">Zatím žádné stroje – přidejte první níže.</p>';
-  $('#sWork').innerHTML=workers.length?workers.map(w=>`<div class="srow wrow" data-id="${esc(w.id)}"><input data-k="name" value="${esc(w.name)}" aria-label="Jméno"><input data-k="role" value="${esc(w.role||'')}" aria-label="Funkce"><button class="btn del sm" data-del type="button">Odebrat</button></div>`).join(''):'<p class="hint">Přidejte pracovníky, kteří smějí tankovat. Vyberou se pak ze seznamu při zápisu.</p>';
+  $('#sMach').innerHTML=machines.length?machines.map(m=>`<div class="srow" data-id="${esc(m.id)}"><b>${esc(m.name)} <span class="hint">· ${UL(m.unit)}</span></b><select data-k="fuel" aria-label="Palivo">${FUELS.map(f=>`<option${f===(m.fuel||'Nafta')?' selected':''}>${f}</option>`).join('')}</select><button class="btn del" data-del type="button">Smazat</button></div>`).join(''):'<p class="hint">Stroje přidáte napsáním názvu do tabulky na hlavní stránce.</p>';
+  $('#sWork').innerHTML=workers.length?workers.map(w=>`<div class="srow" data-w="${esc(w.id)}" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto"><b>${esc(w.name)}</b><span class="hint">${esc(w.role||'')}</span><button class="btn del" data-del type="button">Odebrat</button></div>`).join(''):'<p class="hint">Přidejte pracovníky, kteří smějí tankovat. Při zápisu je vyberete ze seznamu.</p>';
 }
 $('#sFirmSave').addEventListener('click',async()=>{if(!db)return;try{await db.doc('settings/firm').set({name:$('#sFirm').value.trim()});toast('Název firmy uložen')}catch(e){fail(e)}});
-$('#nmAdd').addEventListener('click',async()=>{const name=$('#nmName').value.trim();if(!name||!db){$('#nmName').focus();return}try{await db.collection('machines').add({name,unit:$('#nmUnit').value,fuel:$('#nmFuel').value,createdAt:Date.now()});$('#nmName').value='';toast('Stroj přidán')}catch(e){fail(e)}});
 $('#nwAdd').addEventListener('click',async()=>{const name=$('#nwName').value.trim();if(!name||!db){$('#nwName').focus();return}try{await db.collection('workers').add({name,role:$('#nwRole').value.trim(),createdAt:Date.now()});$('#nwName').value='';$('#nwRole').value='';toast('Pracovník přidán')}catch(e){fail(e)}});
-function wireList(sel,coll,label){
-  $(sel).addEventListener('change',async e=>{const row=e.target.closest('[data-id]'),k=e.target.dataset.k;if(!row||!k||!db)return;const v=e.target.value.trim();if(k==='name'&&!v)return;try{await db.doc(coll+'/'+row.dataset.id).update({[k]:v});toast('Uloženo')}catch(err){fail(err)}});
-  $(sel).addEventListener('click',async e=>{if(e.target.dataset.del===undefined)return;const row=e.target.closest('[data-id]');const nm=row.querySelector('[data-k=name]').value;if(await ask(`Opravdu ${label} „${nm}“? Dřívější záznamy tankování zůstanou zachovány.`,'Smazat')){try{await db.doc(coll+'/'+row.dataset.id).delete();toast('Smazáno')}catch(err){fail(err)}}});
-}
-wireList('#sMach','machines','smazat stroj');wireList('#sWork','workers','odebrat pracovníka');
+$('#sMach').addEventListener('change',async e=>{const row=e.target.closest('[data-id]');if(!row||!db)return;try{await db.doc('machines/'+row.dataset.id).update({fuel:e.target.value});toast('Uloženo')}catch(err){fail(err)}});
+$('#sMach').addEventListener('click',async e=>{if(!e.target.closest('[data-del]'))return;const m=machines.find(x=>x.id===e.target.closest('[data-id]').dataset.id);if(m&&await ask(`Opravdu smazat stroj „${m.name}“? Dřívější tankování zůstanou ve výpisech.`,'Smazat')){try{await db.doc('machines/'+m.id).delete();toast('Stroj smazán')}catch(err){fail(err)}}});
+$('#sWork').addEventListener('click',async e=>{if(!e.target.closest('[data-del]'))return;const w=workers.find(x=>x.id===e.target.closest('[data-w]').dataset.w);if(w&&await ask(`Odebrat pracovníka „${w.name}“?`,'Odebrat')){try{await db.doc('workers/'+w.id).delete();toast('Odebráno')}catch(err){fail(err)}}});
 
-/* ---------- data ---------- */
-function renderAll(){renderHead();renderGrid();renderRecent();renderSettings();fillWorkers();fillMachSel();renderRep()}
+/* ---------- init ---------- */
 async function init(){
-  show(location.hash.slice(1));setMode('m');renderAll();
+  show(location.hash.slice(1));setMode('m');renderRows();renderSettings();
   [db,U,DL]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads')]);
-  if(!DL)$('#dlNote').textContent='Stahování souborů není v tomto zobrazení dostupné – otevřete aplikaci v prohlížeči.';
   if(!db){$('#status').textContent='Data nejsou dostupná. Přihlaste se ke svému účtu Claude a otevřete aplikaci znovu.';return}
-  if(U){try{uid=await U.id()}catch(_){}try{const c=await U.can('data.write');if(c===false){canWrite=false;$('#status').textContent='Máte pouze náhled – zápisy může dělat jen pracovník s oprávněním.'}}catch(_){}}
+  if(U){try{uid=await U.id()}catch(_){}try{if(await U.can('data.write')===false){canWrite=false;renderRows();$('#status').textContent='Máte pouze náhled – zapisovat může jen pracovník s oprávněním.'}}catch(_){}}
   let fresh=false;const timer=setTimeout(()=>{if(!fresh)$('#status').textContent='Data se zatím nedaří načíst – zkontrolujte připojení.'},10000);
-  const done=s=>{if(!s.metadata.fromCache&&!fresh){fresh=true;clearTimeout(timer);if(canWrite)$('#status').textContent=''}};
   const err=e=>{console.error(e);clearTimeout(timer);$('#status').textContent='Spojení s daty bylo přerušeno.'};
   db.doc('settings/firm').onSnapshot(s=>{firm=(s.exists&&String(s.data().name||''))||'';renderHead();renderSettings()},err);
-  db.collection('machines').orderBy('createdAt').onSnapshot(s=>{done(s);machines=s.docs.map(d=>({id:d.id,...d.data()}));if(selM)selM=machines.find(m=>m.id===selM.id)||null;if(!selM)$('#f').hidden=true;renderGrid();renderSettings();fillMachSel();renderRep();cntHint()},err);
-  db.collection('workers').orderBy('createdAt').onSnapshot(s=>{workers=s.docs.map(d=>({id:d.id,...d.data()}));fillWorkers();renderSettings()},err);
-  db.collection('refuels').where('date','>=',thisMonth+'-01').where('date','<=',thisMonth+'-31').onSnapshot(s=>{monthRows=s.docs.map(d=>({id:d.id,...d.data()}));renderHead();renderGrid()},err);
-  db.collection('refuels').orderBy('createdAt','desc').limit(10).onSnapshot(s=>{recent=s.docs.map(d=>({id:d.id,...d.data()}));renderRecent()},err);
-  subRep();
+  db.collection('machines').orderBy('createdAt').onSnapshot(s=>{
+    if(!s.metadata.fromCache&&!fresh){fresh=true;clearTimeout(timer);if(canWrite)$('#status').textContent=''}
+    const before=machines.length;machines=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(machines.length>before&&extra>0&&machines.length>5)extra=Math.max(0,extra-(machines.length-before));
+    if(!document.activeElement||!document.activeElement.closest('#rows')||s.docChanges().some(c=>c.type!=='modified'))renderRows();else renderTotals();
+    renderSettings();drawChart();
+  },err);
+  db.collection('workers').orderBy('createdAt').onSnapshot(s=>{workers=s.docs.map(d=>({id:d.id,...d.data()}));renderSettings()},err);
+  db.collection('refuels').onSnapshot(s=>{refuels=s.docs.map(d=>({id:d.id,...d.data()}));enrich();renderData()},err);
 }
 init();
 }
