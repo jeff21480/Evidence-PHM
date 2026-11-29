@@ -1,4 +1,4 @@
-# Natankováno – evidence pohonných hmot
+# Evidence PHM – evidence pohonných hmot
 
 Webová aplikace pro evidenci tankování PHM do firemních strojů.
 
@@ -11,6 +11,6 @@ Webová aplikace pro evidenci tankování PHM do firemních strojů.
 
 ## Spuštění
 Aplikace je jeden soubor `index.html`. Sdílená data, ukládání a stahování souborů
-teď zajišťuje hosting na claude.ai (artefakt „Natankováno – evidence PHM“).
+teď zajišťuje hosting na claude.ai (artefakt „Evidence PHM“).
 Pro samostatný provoz (např. GitHub Pages) je potřeba napojit vlastní databázi
 (Firebase, Supabase apod.).
