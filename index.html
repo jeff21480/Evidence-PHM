@@ -449,17 +449,35 @@ $('#sMach').addEventListener('change',async e=>{const row=e.target.closest('[dat
 $('#sMach').addEventListener('click',async e=>{if(!e.target.closest('[data-del]'))return;const m=machines.find(x=>x.id===e.target.closest('[data-id]').dataset.id);if(m&&await ask(`Opravdu smazat stroj „${m.name}“? Dřívější tankování zůstanou ve výpisech.`,'Smazat')){try{await db.doc('machines/'+m.id).delete();toast('Stroj smazán')}catch(err){fail(err)}}});
 $('#sWork').addEventListener('click',async e=>{if(!e.target.closest('[data-del]'))return;const w=workers.find(x=>x.id===e.target.closest('[data-w]').dataset.w);if(w&&await ask(`Odebrat pracovníka „${w.name}“?`,'Odebrat')){try{await db.doc('workers/'+w.id).delete();toast('Odebráno')}catch(err){fail(err)}}});
 
+/* ---------- local mode (mimo claude.ai, např. GitHub Pages): data jen v tomto prohlížeči ---------- */
+function localCaps(){
+  const KEY='evidence-phm-data';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}}
+  const subs=new Set();const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){toast('Úložiště prohlížeče je plné.')}};
+  const fire=()=>{persist();for(const f of subs)setTimeout(f,0)};const col=p=>S[p]||(S[p]={});
+  const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const snapQ=(p,ord)=>{let d=Object.entries(col(p)).map(([id,v])=>({id,exists:true,data:()=>v,metadata:{fromCache:false}}));if(ord)d.sort((a,b)=>(a.data()[ord]>b.data()[ord]?1:-1));return{docs:d,size:d.length,empty:!d.length,docChanges:()=>d.map(x=>({type:'added',doc:x})),metadata:{fromCache:false}}};
+  const D=(p,id)=>({id,get:async()=>{const v=col(p)[id];return{id,exists:!!v,data:()=>v}},set:async v=>{col(p)[id]=JSON.parse(JSON.stringify(v));fire()},update:async v=>{col(p)[id]={...col(p)[id],...v};fire()},delete:async()=>{delete col(p)[id];fire()},
+    onSnapshot(n){const f=()=>{const v=col(p)[id];n({id,exists:!!v,data:()=>v,metadata:{fromCache:false}})};subs.add(f);setTimeout(f,0);return()=>subs.delete(f)}});
+  const C=(p,ord)=>({orderBy:f=>C(p,f),get:async()=>snapQ(p,ord),onSnapshot(n){const f=()=>n(snapQ(p,ord));subs.add(f);setTimeout(f,0);return()=>subs.delete(f)},doc:id=>D(p,id||nid()),add:async v=>{const r=D(p,nid());await r.set(v);return r}});
+  const ldb={collection:p=>C(p),doc:p=>{const i=p.lastIndexOf('/');return D(p.slice(0,i),p.slice(i+1))}};
+  const ldl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);return{status:'saved'}}};
+  return[ldb,null,ldl];
+}
+
 /* ---------- init ---------- */
 async function init(){
   show(location.hash.slice(1));setMode('m');renderRows();renderSettings();
-  [db,U,DL]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads')]);
+  const onClaude=typeof window.claude!=='undefined'&&window.claude&&typeof window.claude.use==='function';
+  if(onClaude)[db,U,DL]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads')]);
+  else{[db,U,DL]=localCaps();$('#status').textContent='Ukázkový režim: data se ukládají jen v tomto prohlížeči a nesdílí se s ostatními. Sdílená verze pro celou firmu běží na claude.ai.';
+}
   if(!db){$('#status').textContent='Data nejsou dostupná. Přihlaste se ke svému účtu Claude a otevřete aplikaci znovu.';return}
   if(U){try{uid=await U.id()}catch(_){}try{if(await U.can('data.write')===false){canWrite=false;renderRows();$('#status').textContent='Máte pouze náhled – zapisovat může jen pracovník s oprávněním.'}}catch(_){}}
   let fresh=false;const timer=setTimeout(()=>{if(!fresh)$('#status').textContent='Data se zatím nedaří načíst – zkontrolujte připojení.'},10000);
   const err=e=>{console.error(e);clearTimeout(timer);$('#status').textContent='Spojení s daty bylo přerušeno.'};
   db.doc('settings/firm').onSnapshot(s=>{firm=(s.exists&&String(s.data().name||''))||'';renderHead();renderSettings()},err);
   db.collection('machines').orderBy('createdAt').onSnapshot(s=>{
-    if(!s.metadata.fromCache&&!fresh){fresh=true;clearTimeout(timer);if(canWrite)$('#status').textContent=''}
+    if(!s.metadata.fromCache&&!fresh){fresh=true;clearTimeout(timer);if(canWrite&&onClaude)$('#status').textContent=''}
     const before=machines.length;machines=s.docs.map(d=>({id:d.id,...d.data()}));
     if(machines.length>before&&extra>0&&machines.length>5)extra=Math.max(0,extra-(machines.length-before));
     if(!document.activeElement||!document.activeElement.closest('#rows')||s.docChanges().some(c=>c.type!=='modified'))renderRows();else renderTotals();
